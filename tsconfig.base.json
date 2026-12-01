@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "paths": {
+      "@church/ui-components": ["packages/ui-components/src"],
+      "@church/liturgical-theming": ["packages/liturgical-theming/src"],
+      "@church/api-client": ["packages/api-client/src"],
+      "@church/utilities": ["packages/utilities/src"],
+      "@church/api-types": ["packages/api-types/src"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "build", ".next", ".turbo"]
+}

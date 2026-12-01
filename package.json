@@ -1,0 +1,38 @@
+{
+  "name": "church-management-platform",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "backend/nestjs-api"
+  ],
+  "packageManager": "bun@1.4.5",
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "bun run --cwd backend/nestjs-api prisma generate",
+    "db:push": "bun run --cwd backend/nestjs-api prisma db push",
+    "db:migrate": "bun run --cwd backend/nestjs-api prisma migrate dev",
+    "db:deploy": "bun run --cwd backend/nestjs-api prisma migrate deploy",
+    "db:status": "bun run --cwd backend/nestjs-api prisma migrate status",
+    "db:reset": "bun run --cwd backend/nestjs-api prisma migrate reset",
+    "db:seed": "bun run --cwd backend/nestjs-api prisma db seed",
+    "db:studio": "bun run --cwd backend/nestjs-api prisma studio",
+    "generate:types": "bun run --cwd packages/api-types generate",
+    "clean": "turbo run clean && rm -rf node_modules .turbo"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13",
+    "typescript": "^7.0.2",
+    "prettier": "^3.10.1",
+    "eslint": "^10.16.0",
+    "@types/node": "^26.6.11"
+  }
+}
