@@ -2,7 +2,11 @@
 node_modules/
 
 # Build
-dist/ build/ .next/ out/ *.tsbuildinfo
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
 .turbo/
 
 # Environment — لا ترفع أسرار أبدًا

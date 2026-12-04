@@ -1,0 +1,24 @@
+import { Controller, Get } from '@nestjs/common';
+import { HealthCheck, HealthCheckService, HealthIndicatorService } from '@nestjs/terminus';
+import { PrismaService } from '../prisma/prisma.service.js';
+
+@Controller('health')
+export class HealthController {
+  constructor(
+    private readonly health: HealthCheckService,
+    private readonly healthIndicator: HealthIndicatorService,
+    private readonly prisma: PrismaService,
+  ) {}
+
+  @Get()
+  @HealthCheck()
+  check() {
+    return this.health.check([
+      () =>
+        this.healthIndicator
+          .check('db')
+          .attempt(() => this.prisma.$queryRaw`SELECT 1`)
+          .withFailureData({ message: 'PostgreSQL unreachable' }),
+    ]);
+  }
+}
