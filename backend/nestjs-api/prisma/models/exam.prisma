@@ -1,0 +1,35 @@
+// ============================================================================
+// 7. CONTROLLER MODULE - EXAMS & RESULTS (الامتحانات والدرجات والنتائج)
+// ============================================================================
+
+// Exam model
+
+model Exam {
+  id             String       @id @default(uuid()) @db.Uuid
+  churchId       String       @db.Uuid
+  church         Church       @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  title          String       @db.VarChar(255)
+  subjectId      String       @db.Uuid
+  subject        Subject      @relation(fields: [subjectId], references: [id])
+  academicYearId String       @db.Uuid
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id])
+
+  term     String   @db.VarChar(50) // FIRST_TERM, SECOND_TERM, FINAL, etc.
+  examDate DateTime @db.Date
+  maxScore Float    @default(100)
+  minScore Float    @default(50)
+  weight   Float    @default(1)
+
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  // Relations
+  grades             Grade[]
+  examClasses        ExamClass[]
+  correctionRequests CorrectionRequest[]
+
+  @@index([churchId, academicYearId])
+  @@map("exams")
+}

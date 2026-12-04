@@ -1,0 +1,35 @@
+// ============================================================================
+// 9. LITURGY MODULE (تطبيق عرض الليتورجيا)
+// ============================================================================
+
+// LiturgyContent model
+
+model LiturgyContent {
+  id          String             @id @default(uuid()) @db.Uuid
+  churchId    String             @db.Uuid
+  church      Church             @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  title       String             @db.VarChar(255)
+  contentType LiturgyContentType
+  copticMonth Int? // 1-13
+  copticDay   Int? // 1-30
+  season      String?            @db.VarChar(50) // Liturgical season
+
+  // Content multi-language / format
+  textCoptic  String? @db.Text
+  textArabic  String? @db.Text
+  textEnglish String? @db.Text
+  hymnNotes   String? @db.Text
+  audioUrl    String?
+  imageUrl    String?
+
+  displayOrder Int       @default(0)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt    DateTime?
+  isArchived   Boolean   @default(false)
+
+  @@index([churchId, contentType, season])
+  @@index([copticMonth, copticDay])
+  @@map("liturgy_contents")
+}

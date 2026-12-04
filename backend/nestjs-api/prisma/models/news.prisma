@@ -1,0 +1,23 @@
+// ============================================================================
+// 11. DEACONS WEBSITE MODULE (موقع الشمامسة العام CMS)
+// ============================================================================
+
+// News model
+
+model News {
+  id          String    @id @default(uuid()) @db.Uuid
+  churchId    String    @db.Uuid
+  church      Church    @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  title       String    @db.VarChar(255)
+  summary     String?   @db.Text
+  content     String    @db.Text
+  imageUrl    String?
+  isPublished Boolean   @default(false)
+  publishedAt DateTime? @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt   DateTime?
+  isArchived  Boolean   @default(false)
+
+  @@index([churchId, isPublished])
+  @@map("news")
+}

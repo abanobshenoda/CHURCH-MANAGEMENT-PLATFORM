@@ -1,0 +1,55 @@
+// ============================================================================
+// 4. CONTROLLER MODULE - EVENTS & CALENDAR (إدارة الفعاليات والتقويم)
+// ============================================================================
+
+// Event model
+
+model Event {
+  id             String       @id @default(uuid()) @db.Uuid
+  churchId       String       @db.Uuid
+  church         Church       @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  title          String       @db.VarChar(255)
+  description    String?
+  imageUrl       String?
+  calendarTypeId String       @db.Uuid
+  calendarType   CalendarType @relation(fields: [calendarTypeId], references: [id])
+
+  startDate DateTime  @db.Date
+  endDate   DateTime? @db.Date
+  startTime String?   @db.VarChar(10) // HH:mm
+  endTime   String?   @db.VarChar(10) // HH:mm
+  isAllDay  Boolean   @default(false)
+
+  // Repeat settings
+  isRepeated     Boolean @default(false)
+  repeatPattern  String? @db.VarChar(50) // DAILY, WEEKLY, MONTHLY, YEARLY
+  repeatInterval Int?    @default(1)
+  repeatDays     Int[] // Days of week [0-6]
+
+  // Attendance & Access
+  attendanceMode String   @db.VarChar(50) // ALL, CLASSES, NONE
+  targetClassIds String[] // Array of class IDs if attendanceMode == CLASSES
+
+  // Location
+  locationName String? @db.VarChar(255)
+  latitude     Float?
+  longitude    Float?
+
+  // Creator & Residents (permissions to edit)
+  createdById     String?  @db.Uuid
+  createdBy       User?    @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  residentUserIds String[] // Users who can edit this event
+
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  // Relations
+  occurrences        EventOccurrence[]
+  attendanceSessions AttendanceSession[]
+
+  @@index([churchId, startDate])
+  @@map("events")
+}

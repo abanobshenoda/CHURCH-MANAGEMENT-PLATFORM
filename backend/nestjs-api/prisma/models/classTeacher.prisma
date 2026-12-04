@@ -1,0 +1,19 @@
+// ============================================================================
+// 3. CONTROLLER MODULE - CLASSES (إدارة الفصول)
+// ============================================================================
+
+// ClassTeacher model
+
+model ClassTeacher {
+  id         String    @id @default(uuid()) @db.Uuid
+  classId    String    @db.Uuid
+  class      Class     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  userId     String    @db.Uuid
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  @@unique([classId, userId])
+  @@map("class_teachers")
+}

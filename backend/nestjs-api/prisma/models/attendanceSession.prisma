@@ -1,0 +1,28 @@
+// ============================================================================
+// 5. CONTROLLER MODULE - ATTENDANCE (إدارة الحضور والغياب)
+// ============================================================================
+
+// AttendanceSession model
+
+model AttendanceSession {
+  id          String    @id @default(uuid()) @db.Uuid
+  churchId    String    @db.Uuid
+  church      Church    @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  eventId     String?   @db.Uuid
+  event       Event?    @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  title       String    @db.VarChar(255)
+  sessionDate DateTime  @db.Date
+  startTime   DateTime  @db.Timestamptz(6)
+  endTime     DateTime? @db.Timestamptz(6)
+  isOpen      Boolean   @default(true)
+  isKioskMode Boolean   @default(false)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt   DateTime?
+  isArchived  Boolean   @default(false)
+
+  // Relations
+  records AttendanceRecord[]
+
+  @@index([churchId, sessionDate])
+  @@map("attendance_sessions")
+}

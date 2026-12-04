@@ -1,0 +1,41 @@
+// ============================================================================
+// 1. CORE & AUTHENTICATION MODULE (النظام الأساسي المصادقة والصلاحيات)
+// ============================================================================
+
+// church model
+
+model Church {
+  id         String    @id @default(uuid()) @db.Uuid
+  name       String    @db.VarChar(255)
+  code       String    @unique @db.VarChar(50)
+  address    String?
+  phone      String?   @db.VarChar(50)
+  email      String?   @db.VarChar(255)
+  logoUrl    String?
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  // Relations
+  users              User[]
+  members            Member[]
+  classes            Class[]
+  events             Event[]
+  academicYears      AcademicYear[]
+  exams              Exam[]
+  missingTasks       MissingTask[]
+  liturgyContents    LiturgyContent[]
+  feasts             Feast[]
+  fasts              Fast[]
+  saintProfiles      SaintProfile[]
+  pages              Page[]
+  news               News[]
+  notifications      Notification[]
+  activityLogs       ActivityLog[]
+  settings           Setting[]
+  attendanceSessions AttendanceSession[]
+
+  @@map("churches")
+}

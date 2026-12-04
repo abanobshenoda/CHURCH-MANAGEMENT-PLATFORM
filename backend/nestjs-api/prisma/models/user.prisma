@@ -1,0 +1,44 @@
+// ============================================================================
+// 1. CORE & AUTHENTICATION MODULE (النظام الأساسي المصادقة والصلاحيات)
+// ============================================================================
+
+// user model
+
+model User {
+  id             String    @id @default(uuid()) @db.Uuid
+  churchId       String    @db.Uuid
+  church         Church    @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  email          String    @unique @db.VarChar(255)
+  passwordHash   String    @db.VarChar(255)
+  firstName      String    @db.VarChar(100)
+  lastName       String    @db.VarChar(100)
+  phone          String?   @db.VarChar(50)
+  avatarUrl      String?
+  isActive       Boolean   @default(true)
+  emailVerified  Boolean   @default(false)
+  lastLoginAt    DateTime? @db.Timestamptz(6)
+  failedAttempts Int       @default(0)
+  lockedUntil    DateTime? @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt      DateTime? @db.Timestamptz(6)
+  version        Int       @default(1)
+  isArchived     Boolean   @default(false)
+
+  // Relations
+  userRoles            UserRole[]
+  permissionOverrides  UserPermissionOverride[]
+  refreshTokens        RefreshToken[]
+  ownedClasses         Class[]                  @relation("ClassOwner")
+  taughtClasses        Class[]                  @relation("ClassTeacher")
+  classes              Class[]                  @relation("ClassStudents")
+  controlledClasses    Class[]                  @relation("ClassController")
+  assignedMissingTasks MissingAssignee[]
+  activityLogs         ActivityLog[]
+  createdEvents        Event[]
+  classTeachers        ClassTeacher[]
+
+  @@index([churchId, isActive])
+  @@index([email])
+  @@map("users")
+}

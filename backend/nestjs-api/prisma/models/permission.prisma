@@ -1,0 +1,23 @@
+// ============================================================================
+// 1. CORE & AUTHENTICATION MODULE (النظام الأساسي المصادقة والصلاحيات)
+// ============================================================================
+
+// permission model
+
+model Permission {
+  id          String    @id @default(uuid()) @db.Uuid
+  resource    String    @db.VarChar(100) // members, classes, exams, etc.
+  action      String    @db.VarChar(100) // create, read, update, delete, export, etc.
+  displayName String    @db.VarChar(150)
+  description String?
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt   DateTime?
+  isArchived  Boolean   @default(false)
+
+  // Relations
+  rolePermissions     RolePermission[]
+  permissionOverrides UserPermissionOverride[]
+
+  @@unique([resource, action])
+  @@map("permissions")
+}

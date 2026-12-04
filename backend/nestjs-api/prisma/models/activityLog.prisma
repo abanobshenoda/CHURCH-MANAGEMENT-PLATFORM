@@ -1,0 +1,28 @@
+// ============================================================================
+// 12. SHARED MODULES (الإشعارات، السجلات، الإعدادات، الملفات)
+// ============================================================================
+
+// Activity Log model
+
+model ActivityLog {
+  id           String    @id @default(uuid()) @db.Uuid
+  churchId     String    @db.Uuid
+  church       Church    @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  userId       String?   @db.Uuid
+  user         User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action       String    @db.VarChar(100) // CREATE, UPDATE, DELETE, LOGIN, EXPORT, etc.
+  resourceType String    @db.VarChar(100) // Member, Class, Exam, etc.
+  resourceId   String?   @db.Uuid
+  oldData      Json?
+  newData      Json?
+  ipAddress    String?   @db.VarChar(50)
+  userAgent    String?
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt    DateTime?
+  isArchived   Boolean   @default(false)
+
+  @@index([churchId, createdAt])
+  @@index([userId, createdAt])
+  @@index([resourceType, resourceId])
+  @@map("activity_logs")
+}

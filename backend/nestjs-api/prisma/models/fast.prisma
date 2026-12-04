@@ -1,0 +1,24 @@
+// ============================================================================
+// 10. SYNAXARION MODULE (تطبيق السينكسار والأعياد)
+// ============================================================================
+
+// Fast model
+
+model Fast {
+  id          String    @id @default(uuid()) @db.Uuid
+  churchId    String    @db.Uuid
+  church      Church    @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  name        String    @db.VarChar(255)
+  fastType    FastType
+  startMonth  Int
+  startDay    Int
+  endMonth    Int
+  endDay      Int
+  description String?   @db.Text
+  rules       String?   @db.Text // أصوام انقطاعية، نباتي، إلخ
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt   DateTime?
+  isArchived  Boolean   @default(false)
+
+  @@map("fasts")
+}

@@ -1,0 +1,83 @@
+// ============================================================================
+// 2. CONTROLLER MODULE - MEMBERS & FAMILIES (إدارة الأعضاء والعائلات)
+// ============================================================================
+
+// member model
+
+model Member {
+  id       String @id @default(uuid()) @db.Uuid
+  churchId String @db.Uuid
+  church   Church @relation(fields: [churchId], references: [id], onDelete: Cascade)
+
+  // Names
+  firstName  String @db.VarChar(100)
+  secondName String @db.VarChar(100)
+  thirdName  String @db.VarChar(100)
+  fourthName String @db.VarChar(100)
+  fullName   String @db.VarChar(400)
+
+  // Personal Info
+  nationalId     String?       @db.VarChar(14)
+  nationalIdHash String?       @db.VarChar(255) // Hashed for secure lookup
+  gender         Gender
+  birthDate      DateTime?     @db.Date
+  maritalStatus  MaritalStatus @default(SINGLE)
+  imageUrl       String?
+
+  // Contact Info
+  mobile      String?  @db.VarChar(50)
+  telephone   String?  @db.VarChar(50)
+  otherPhones String[] // Array of additional phones
+  email       String?  @db.VarChar(255)
+
+  // Address
+  city                String? @db.VarChar(100)
+  area                String? @db.VarChar(100)
+  street              String? @db.VarChar(255)
+  propertyNumber      String? @db.VarChar(50)
+  floor               String? @db.VarChar(50)
+  apartment           String? @db.VarChar(50)
+  distinctiveFeatures String? // علامات مميزة
+  addressNotes        String?
+  latitude            Float?
+  longitude           Float?
+
+  // Education & Work
+  educationType  String? @db.VarChar(100) // أزهري، عام، فني، جامعي، إلخ
+  qualifications String? @db.VarChar(255) // مؤهل
+  studyPlace     String? @db.VarChar(255) // مدرسة / كلية
+  studyYear      String? @db.VarChar(50) // السنة الدراسية
+  workType       String? @db.VarChar(100)
+  workPlace      String? @db.VarChar(255)
+
+  // Spiritual Info
+  isDeacon           Boolean     @default(false)
+  deaconRank         DeaconRank?
+  ordinationDate     DateTime?   @db.Date
+  donatingBishop     String?     @db.VarChar(150) // الأسقف الذي سامة
+  fatherOfConfession String?     @db.VarChar(150) // أب الاعتراف
+  behaviorDegree     Int         @default(10) // درجات السلوك (افتراضي 10)
+  notes              String?
+
+  // Metadata & Status
+  isActive   Boolean   @default(true)
+  isArchived Boolean   @default(false)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt  DateTime? @db.Timestamptz(6)
+  version    Int       @default(1)
+
+  // Relations
+  memberClasses      MemberClass[]
+  familyMembers      FamilyMember[]
+  attendanceRecords  AttendanceRecord[]
+  grades             Grade[]
+  missingTaskMembers MissingTaskMember[]
+  correctionRequests CorrectionRequest[]
+
+  @@unique([churchId, nationalIdHash])
+  @@index([churchId, isActive, isArchived])
+  @@index([churchId, mobile])
+  @@index([firstName, secondName, thirdName, fourthName])
+  @@map("members")
+}

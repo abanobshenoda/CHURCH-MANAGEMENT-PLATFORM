@@ -1,0 +1,99 @@
+// ============================================================================
+// ENUMS - الثوابت والقيم المحددة
+// ============================================================================
+
+enum UserRoleType {
+  SUPER_ADMIN
+  ADMIN
+  CONTROLLER
+  TEACHER
+  DEACON
+  STUDENT
+  PARENT
+  VIEWER
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum MaritalStatus {
+  SINGLE
+  MARRIED
+  WIDOW
+  DIVORCED
+}
+
+enum DeaconRank {
+  EPSALTOS // أبحيلتس (مرتل)
+  ARCHIDEACON // أغنسطس (قارئ)
+  HYPODIACON // إيبودياكون (مساعد شماس)
+  DIACON // شماس كامل
+  PRIEST // قس / كاهن
+  HEGUMEN // قمص
+  BISHOP // أسقف
+  METROPOLITAN // مطران
+  PATRIARCH // بطريرك
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  EXCUSED
+  LATE
+}
+
+enum MissingTaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum LiturgyContentType {
+  LITURGY_PRAYER
+  READING_PASTORAL
+  READING_PAULINE
+  READING_CATHOLIC
+  READING_ACTS
+  SYNTAXARION
+  HYMN
+  DOXOLOGY
+  RESPONSORIAL
+  SERMON
+  ANNOUNCEMENT
+}
+
+enum FeastType {
+  LORD_MAJOR
+  LORD_MINOR
+  ST_MARY
+  MARTYR
+  APOSTLE
+  GENERAL
+}
+
+enum FastType {
+  GREAT_LENT
+  FAST_HOLY_APOSTLES
+  FAST_ST_MARY
+  FAST_NATIVITY
+  NINEVEH_FAST
+  WEDNESDAY_FRIDAY
+  SPECIAL
+}
+
+enum NotificationType {
+  IN_APP
+  EMAIL
+  WHATSAPP
+  PUSH
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  READ
+}

@@ -1,0 +1,26 @@
+// ============================================================================
+// 12. SHARED MODULES (الإشعارات، السجلات، الإعدادات، الملفات)
+// ============================================================================
+
+// Notification model
+
+model Notification {
+  id         String             @id @default(uuid()) @db.Uuid
+  churchId   String             @db.Uuid
+  church     Church             @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  userId     String?            @db.Uuid // Null if broadcast
+  title      String             @db.VarChar(255)
+  message    String             @db.Text
+  type       NotificationType   @default(IN_APP)
+  status     NotificationStatus @default(PENDING)
+  channel    String             @db.VarChar(50) // EMAIL, WHATSAPP, PUSH, IN_APP
+  payload    Json?
+  sentAt     DateTime?          @db.Timestamptz(6)
+  readAt     DateTime?          @db.Timestamptz(6)
+  createdAt  DateTime           @default(now()) @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean            @default(false)
+
+  @@index([churchId, userId, status])
+  @@map("notifications")
+}

@@ -1,0 +1,20 @@
+// ============================================================================
+// 4. CONTROLLER MODULE - EVENTS & CALENDAR (إدارة الفعاليات والتقويم)
+// ============================================================================
+
+// EventOccurrence model
+
+model EventOccurrence {
+  id           String    @id @default(uuid()) @db.Uuid
+  eventId      String    @db.Uuid
+  event        Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  date         DateTime  @db.Date
+  isCancelled  Boolean   @default(false)
+  cancelReason String?
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt    DateTime?
+  isArchived   Boolean   @default(false)
+
+  @@unique([eventId, date])
+  @@map("event_occurrences")
+}

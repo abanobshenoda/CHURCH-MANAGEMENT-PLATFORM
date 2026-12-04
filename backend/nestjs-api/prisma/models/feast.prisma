@@ -1,0 +1,24 @@
+// ============================================================================
+// 10. SYNAXARION MODULE (تطبيق السينكسار والأعياد)
+// ============================================================================
+
+// Feast model
+
+model Feast {
+  id          String    @id @default(uuid()) @db.Uuid
+  churchId    String    @db.Uuid
+  church      Church    @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  name        String    @db.VarChar(255)
+  feastType   FeastType
+  copticMonth Int // 1-13
+  copticDay   Int // 1-30
+  description String?   @db.Text
+  readings    String?   @db.Text
+  hymns       String?   @db.Text
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt   DateTime?
+  isArchived  Boolean   @default(false)
+
+  @@index([copticMonth, copticDay])
+  @@map("feasts")
+}

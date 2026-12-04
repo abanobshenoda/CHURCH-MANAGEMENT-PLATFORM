@@ -1,0 +1,18 @@
+// ============================================================================
+// 7. CONTROLLER MODULE - EXAMS & RESULTS (الامتحانات والدرجات والنتائج)
+// ============================================================================
+
+// ExamClass model
+
+model ExamClass {
+  id         String    @id @default(uuid()) @db.Uuid
+  examId     String    @db.Uuid
+  exam       Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+  classId    String    @db.Uuid
+  class      Class     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  @@unique([examId, classId])
+  @@map("exam_classes")
+}

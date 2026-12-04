@@ -1,0 +1,40 @@
+// ============================================================================
+// 3. CONTROLLER MODULE - CLASSES (إدارة الفصول)
+// ============================================================================
+
+// Class model
+
+model Class {
+  id          String  @id @default(uuid()) @db.Uuid
+  churchId    String  @db.Uuid
+  church      Church  @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  name        String  @db.VarChar(150)
+  description String?
+  imageUrl    String?
+
+  // Responsible Users
+  ownerId      String? @db.Uuid
+  owner        User?   @relation("ClassOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+  controllerId String? @db.Uuid
+  controller   User?   @relation("ClassController", fields: [controllerId], references: [id], onDelete: SetNull)
+
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  // Relations
+  memberClasses MemberClass[]
+  teachers      ClassTeacher[]
+  examClasses   ExamClass[]
+
+  teacherId String? @db.Uuid
+  teacher   User?   @relation("ClassTeacher", fields: [teacherId], references: [id])
+
+  studentId String? @db.Uuid
+  student   User?   @relation("ClassStudents", fields: [studentId], references: [id])
+
+  @@index([churchId, isActive])
+  @@map("classes")
+}

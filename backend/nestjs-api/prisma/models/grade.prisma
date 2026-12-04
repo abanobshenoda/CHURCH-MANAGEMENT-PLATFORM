@@ -1,0 +1,24 @@
+// ============================================================================
+// 7. CONTROLLER MODULE - EXAMS & RESULTS (الامتحانات والدرجات والنتائج)
+// ============================================================================
+
+// Grade model
+
+model Grade {
+  id         String    @id @default(uuid()) @db.Uuid
+  examId     String    @db.Uuid
+  exam       Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+  memberId   String    @db.Uuid
+  member     Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  score      Float
+  notes      String?
+  gradedBy   String?   @db.Uuid
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  @@unique([examId, memberId])
+  @@index([memberId])
+  @@map("grades")
+}

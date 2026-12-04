@@ -1,0 +1,21 @@
+// ============================================================================
+// 12. SHARED MODULES (الإشعارات، السجلات، الإعدادات، الملفات)
+// ============================================================================
+
+// Settings model
+
+model Setting {
+  id         String    @id @default(uuid()) @db.Uuid
+  churchId   String    @db.Uuid
+  church     Church    @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  key        String    @db.VarChar(150)
+  value      String    @db.Text
+  group      String    @db.VarChar(100) // GENERAL, ACADEMIC, NOTIFICATION, APPEARANCE
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  @@unique([churchId, key])
+  @@map("settings")
+}

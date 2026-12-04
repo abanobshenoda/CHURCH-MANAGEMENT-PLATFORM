@@ -1,0 +1,32 @@
+// ============================================================================
+// 8. CONTROLLER MODULE - MISSING STUDENTS (إدارة الطلاب المتغيبين)
+// ============================================================================
+
+// MissingTask model
+
+model MissingTask {
+  id          String            @id @default(uuid()) @db.Uuid
+  churchId    String            @db.Uuid
+  church      Church            @relation(fields: [churchId], references: [id], onDelete: Cascade)
+  title       String            @db.VarChar(255)
+  reason      String?
+  missingType String            @db.VarChar(100) // ABSENCE, MASS, CONFESSION, OTHER
+  status      MissingTaskStatus @default(PENDING)
+  dueDate     DateTime?         @db.Date
+
+  // Repeat settings
+  isRepeated    Boolean @default(false)
+  repeatPattern String? @db.VarChar(50)
+
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  // Relations
+  assignees MissingAssignee[]
+  members   MissingTaskMember[]
+
+  @@index([churchId, status])
+  @@map("missing_tasks")
+}

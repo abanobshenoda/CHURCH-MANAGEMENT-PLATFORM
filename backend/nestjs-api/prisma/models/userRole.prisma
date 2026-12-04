@@ -1,0 +1,19 @@
+// ============================================================================
+// 1. CORE & AUTHENTICATION MODULE (النظام الأساسي المصادقة والصلاحيات)
+// ============================================================================
+
+// user role model
+
+model UserRole {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roleId     String    @db.Uuid
+  role       Role      @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  @@unique([userId, roleId])
+  @@map("user_roles")
+}

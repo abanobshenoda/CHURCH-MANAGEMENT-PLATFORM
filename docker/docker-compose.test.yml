@@ -1,0 +1,29 @@
+# =============================================================
+# حاوية قاعدة بيانات الاختبارات فقط — DEC-015 + DEC-021
+# تعمل في الذاكرة (tmpfs): سريعة وتختفي عند الإيقاف.
+# المنفذ مقيّد بـ 127.0.0.1 حتى لا يصل إليه أحد من الشبكة.
+# لا تُشغّل هذه الحاوية للتطوير — التطوير على PostgreSQL 18 المحلي.
+# =============================================================
+services:
+  postgres-test:
+    image: postgres:18-alpine
+    container_name: church_postgres_test
+    environment:
+      POSTGRES_USER: church_user
+      POSTGRES_PASSWORD: test_password
+      POSTGRES_DB: church_db_test
+    ports:
+      - '127.0.0.1:5433:5432'
+    tmpfs:
+      - /var/lib/postgresql/data
+    volumes:
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U church_user -d church_db_test']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+networks:
+  default:
+    name: church_test_network

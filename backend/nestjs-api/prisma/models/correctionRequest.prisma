@@ -1,0 +1,26 @@
+// ============================================================================
+// 7. CONTROLLER MODULE - EXAMS & RESULTS (الامتحانات والدرجات والنتائج)
+// ============================================================================
+
+// CorrectionRequest model
+
+model CorrectionRequest {
+  id          String    @id @default(uuid()) @db.Uuid
+  examId      String    @db.Uuid
+  exam        Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+  memberId    String    @db.Uuid
+  member      Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  oldScore    Float
+  newScore    Float?
+  reason      String
+  status      String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  requestedBy String    @db.Uuid
+  reviewedBy  String?   @db.Uuid
+  reviewNotes String?
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt   DateTime?
+  isArchived  Boolean   @default(false)
+
+  @@map("correction_requests")
+}

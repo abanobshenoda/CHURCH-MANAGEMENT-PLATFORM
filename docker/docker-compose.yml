@@ -1,31 +1,18 @@
+# =============================================================
+# بيئة التطوير — Redis فقط
+#
+# PostgreSQL للتطوير = PostgreSQL 18 المثبّت على الجهاز (DEC-019)
+# حاوية PostgreSQL مخصصة لبيئة الاختبارات فقط (DEC-021)
+# انظر docs/08-devops/LOCAL_POSTGRES_SETUP.md
+# =============================================================
 services:
-  postgres:
-    image: postgres:15-alpine
-    container_name: church_postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-church_user}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_only}
-      POSTGRES_DB: ${POSTGRES_DB:-church_db}
-    ports:
-      - '5432:5432'
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./postgres/init:/docker-entrypoint-initdb.d:ro
-    healthcheck:
-      test:
-        ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-church_user} -d ${POSTGRES_DB:-church_db}']
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
   redis:
     image: redis:7-alpine
     container_name: church_redis
     restart: unless-stopped
     command: ['redis-server', '--appendonly', 'yes', '--maxmemory', '256mb']
     ports:
-      - '6379:6379'
+      - '127.0.0.1:6379:6379'
     volumes:
       - redis_data:/data
     healthcheck:
@@ -35,7 +22,6 @@ services:
       retries: 5
 
 volumes:
-  postgres_data:
   redis_data:
 
 networks:

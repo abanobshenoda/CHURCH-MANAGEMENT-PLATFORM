@@ -1,0 +1,19 @@
+// ============================================================================
+// 3. CONTROLLER MODULE - CLASSES (إدارة الفصول)
+// ============================================================================
+
+// MemberClass model
+
+model MemberClass {
+  id         String    @id @default(uuid()) @db.Uuid
+  memberId   String    @db.Uuid
+  member     Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  classId    String    @db.Uuid
+  class      Class     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  joinedAt   DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt  DateTime?
+  isArchived Boolean   @default(false)
+
+  @@unique([memberId, classId])
+  @@map("member_classes")
+}

@@ -1,0 +1,19 @@
+// ============================================================================
+// 2. CONTROLLER MODULE - MEMBERS & FAMILIES (إدارة الأعضاء والعائلات)
+// ============================================================================
+
+// FamilyMember model
+
+model FamilyMember {
+  id           String    @id @default(uuid()) @db.Uuid
+  familyId     String    @db.Uuid
+  family       Family    @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  memberId     String    @unique @db.Uuid
+  member       Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  roleInFamily String    @db.VarChar(50) // FATHER, MOTHER, SON, DAUGHTER, OTHER
+  createdAt    DateTime  @default(now()) @db.Timestamptz(6)
+  deletedAt    DateTime?
+  isArchived   Boolean   @default(false)
+
+  @@map("family_members")
+}
