@@ -1,0 +1,26 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "incremental": true,
+    "jsx": "preserve",
+    "noEmit": true,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@church/ui-components": ["../../packages/ui-components/src"],
+      "@church/liturgical-theming": ["../../packages/liturgical-theming/src"],
+      "@church/api-client": ["../../packages/api-client/src"],
+      "@church/utilities": ["../../packages/utilities/src"],
+      "@church/api-types": ["../../packages/api-types/src"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx"
+  ],
+  "exclude": ["node_modules"]
+}
