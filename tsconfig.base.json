@@ -12,11 +12,11 @@
     "isolatedModules": true,
     "esModuleInterop": true,
     "paths": {
-      "@church/ui-components": ["packages/ui-components/src"],
-      "@church/liturgical-theming": ["packages/liturgical-theming/src"],
-      "@church/api-client": ["packages/api-client/src"],
-      "@church/utilities": ["packages/utilities/src"],
-      "@church/api-types": ["packages/api-types/src"]
+      "@church/ui-components": ["./packages/ui-components/src"],
+      "@church/liturgical-theming": ["./packages/liturgical-theming/src"],
+      "@church/api-client": ["./packages/api-client/src"],
+      "@church/utilities": ["./packages/utilities/src"],
+      "@church/api-types": ["./packages/api-types/src"]
     }
   },
   "exclude": ["node_modules", "dist", "build", ".next", ".turbo"]

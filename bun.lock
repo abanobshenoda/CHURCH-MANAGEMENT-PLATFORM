@@ -55,6 +55,26 @@
         "tsx": "^4.23.15",
       },
     },
+    "packages/api-client": {
+      "name": "@church/api-client",
+      "version": "0.1.0",
+    },
+    "packages/api-types": {
+      "name": "@church/api-types",
+      "version": "0.1.0",
+    },
+    "packages/liturgical-theming": {
+      "name": "@church/liturgical-theming",
+      "version": "0.1.0",
+    },
+    "packages/ui-components": {
+      "name": "@church/ui-components",
+      "version": "0.1.0",
+    },
+    "packages/utilities": {
+      "name": "@church/utilities",
+      "version": "0.1.0",
+    },
   },
   "packages": {
     "@angular-devkit/core": ["@angular-devkit/core@19.2.27", "", { "dependencies": { "ajv": "8.18.0", "ajv-formats": "3.0.1", "jsonc-parser": "3.3.1", "picomatch": "4.0.4", "rxjs": "7.8.1", "source-map": "0.7.4" }, "peerDependencies": { "chokidar": "^4.0.0" }, "optionalPeers": ["chokidar"] }, "sha512-3amNzoCVSKd7ah6l6lBQL4onwwJvqvam7FMoQBILrxtW5LB5ezh8gMSPuA4zJjKjoRzf9uoWdlzqv/84I52xZA=="],
@@ -73,7 +93,17 @@
 
     "@cacheable/utils": ["@cacheable/utils@2.5.0", "", { "dependencies": { "hashery": "^1.5.1", "keyv": "^5.6.0" } }, "sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA=="],
 
+    "@church/api-client": ["@church/api-client@workspace:packages/api-client"],
+
+    "@church/api-types": ["@church/api-types@workspace:packages/api-types"],
+
+    "@church/liturgical-theming": ["@church/liturgical-theming@workspace:packages/liturgical-theming"],
+
     "@church/nestjs-api": ["@church/nestjs-api@workspace:backend/nestjs-api"],
+
+    "@church/ui-components": ["@church/ui-components@workspace:packages/ui-components"],
+
+    "@church/utilities": ["@church/utilities@workspace:packages/utilities"],
 
     "@colors/colors": ["@colors/colors@1.5.0", "", {}, "sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ=="],
 
