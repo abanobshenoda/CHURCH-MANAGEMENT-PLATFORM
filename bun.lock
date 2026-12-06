@@ -25,6 +25,7 @@
       "dependencies": {
         "@church/liturgical-theming": "workspace:*",
         "@church/ui-components": "workspace:*",
+        "@next/env": "16.5.0",
         "next": "16.5.0",
         "react": "19.3.1",
         "react-dom": "19.3.1",
