@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #003857;
+  --color-primary-hover: #153d5a;
+  --color-secondary: #b02d21;
+  --color-accent: #f39c12;
+  --color-background: #f8f9ff;
+  --color-foreground: #191c20;
+  --color-surface: #ffffff;
+  --color-border: #c1c7cf;
+  --font-sans: 'Cairo', Arial, sans-serif;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
