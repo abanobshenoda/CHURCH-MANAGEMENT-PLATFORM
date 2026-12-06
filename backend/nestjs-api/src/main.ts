@@ -3,6 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
+import { LoggingInterceptor } from './common/interceptors/logging.interceptor.js';
+import { TransformInterceptor } from './common/interceptors/transform.interceptor.js';
 
 import helmet from 'helmet';
 import compression from 'compression';
@@ -15,6 +17,7 @@ config({ path: resolve(appRoot, '../../.env') });
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api/v1');
+  app.useGlobalInterceptors(new LoggingInterceptor(), new TransformInterceptor());
   app.use(helmet());
   app.use(compression());
   app.enableCors({
