@@ -3,5 +3,6 @@ node_modules
 dist
 .turbo
 coverage
+docs/
 docs/**/code.html
 Stitch Designs/**
