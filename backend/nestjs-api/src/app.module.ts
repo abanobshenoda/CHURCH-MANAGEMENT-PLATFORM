@@ -5,6 +5,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { HealthController } from './health/health.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { UsersModule } from './users/users.module.js';
 import appConfig from './config/app.config.js';
 import databaseConfig from './config/database.config.js';
 import { validateEnv } from './config/env.validation.js';
@@ -18,6 +19,7 @@ import { validateEnv } from './config/env.validation.js';
       envFilePath: ['../../.env'],
     }),
     PrismaModule,
+    UsersModule,
     TerminusModule.forRoot(),
   ],
   controllers: [AppController, HealthController],
