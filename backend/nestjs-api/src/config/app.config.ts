@@ -12,4 +12,8 @@ export default registerAs('app', () => ({
     'http://localhost:3004',
   ],
   corsCredentials: true,
+  auth: {
+    maxFailedAttempts: 5,
+    lockoutDurationMinutes: 15,
+  },
 }));
