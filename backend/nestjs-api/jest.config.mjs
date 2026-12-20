@@ -10,4 +10,5 @@ export default {
   moduleNameMapper: {
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
+  preset: './node_modules/@church/nestjs-api/presets/nestjs.js',
 };
