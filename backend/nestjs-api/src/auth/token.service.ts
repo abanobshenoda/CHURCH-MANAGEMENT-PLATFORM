@@ -1,13 +1,18 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
+import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { randomBytes, createHash } from 'crypto';
 
 export interface TokenPair {
   accessToken: string;
   refreshToken: string;
+  accessExpiresIn: number;
+  refreshExpiresIn: number;
 }
+
+type DbClient = Prisma.TransactionClient;
 
 @Injectable()
 export class TokenService {
@@ -50,58 +55,47 @@ export class TokenService {
     }
   }
 
+  private hashToken(token: string): string {
+    return createHash('sha256').update(token).digest('hex');
+  }
+
+  private refreshExpirySeconds(rememberMe: boolean): number {
+    return rememberMe ? this.refreshExpiryLong : this.refreshExpiryShort;
+  }
+
   async generateTokens(
     userId: string,
     deviceInfo?: string,
     ipAddress?: string,
     rememberMe = false,
+    client: DbClient = this.prisma,
   ): Promise<TokenPair> {
     const accessToken = this.jwtService.sign({ sub: userId }, { expiresIn: this.accessExpiry });
 
     const rawRefreshToken = randomBytes(32).toString('hex');
-    const refreshToken = this.hashToken(rawRefreshToken);
-    const expiresAt = new Date(
-      Date.now() + (rememberMe ? this.refreshExpiryLong : this.refreshExpiryShort) * 1000,
-    );
+    const refreshExpiresIn = this.refreshExpirySeconds(rememberMe);
 
-    await this.prisma.refreshToken.create({
+    await client.refreshToken.create({
       data: {
         userId,
-        tokenHash: refreshToken,
+        tokenHash: this.hashToken(rawRefreshToken),
         deviceInfo,
         ipAddress,
-        expiresAt,
+        expiresAt: new Date(Date.now() + refreshExpiresIn * 1000),
       },
     });
 
-    return { accessToken, refreshToken: rawRefreshToken };
-  }
-
-  private hashToken(token: string): string {
-    return createHash('sha256').update(token).digest('hex');
-  }
-
-  async validateRefreshToken(token: string): Promise<string> {
-    const refreshToken = await this.prisma.refreshToken.findFirst({
-      where: {
-        tokenHash: this.hashToken(token),
-        isRevoked: false,
-        expiresAt: { gt: new Date() },
-      },
-    });
-
-    if (!refreshToken) {
-      throw new UnauthorizedException('Invalid refresh token');
-    }
-
-    return refreshToken.userId;
+    return {
+      accessToken,
+      refreshToken: rawRefreshToken,
+      accessExpiresIn: this.accessExpiry,
+      refreshExpiresIn,
+    };
   }
 
   async revokeRefreshToken(token: string): Promise<void> {
-    const hashedToken = this.hashToken(token);
-
     await this.prisma.refreshToken.updateMany({
-      where: { tokenHash: hashedToken },
+      where: { tokenHash: this.hashToken(token) },
       data: { isRevoked: true },
     });
   }
@@ -110,17 +104,39 @@ export class TokenService {
     oldToken: string,
     deviceInfo?: string,
     ipAddress?: string,
-    rememberMe = false,
   ): Promise<TokenPair> {
-    const userId = await this.validateRefreshToken(oldToken);
+    const tokenHash = this.hashToken(oldToken);
 
-    await this.prisma.$transaction([
-      this.prisma.refreshToken.updateMany({
-        where: { tokenHash: this.hashToken(oldToken) },
+    return this.prisma.$transaction(async (tx) => {
+      const existing = await tx.refreshToken.findFirst({ where: { tokenHash } });
+
+      if (!existing || existing.isRevoked || existing.expiresAt.getTime() <= Date.now()) {
+        if (existing) {
+          await tx.refreshToken.updateMany({
+            where: { userId: existing.userId },
+            data: { isRevoked: true },
+          });
+        }
+        throw new UnauthorizedException('Invalid refresh token');
+      }
+
+      const guard = await tx.refreshToken.updateMany({
+        where: { tokenHash, isRevoked: false, expiresAt: { gt: new Date() } },
         data: { isRevoked: true },
-      }),
-    ]);
+      });
 
-    return this.generateTokens(userId, deviceInfo, ipAddress, rememberMe);
+      if (guard.count === 0) {
+        await tx.refreshToken.updateMany({
+          where: { userId: existing.userId },
+          data: { isRevoked: true },
+        });
+        throw new UnauthorizedException('Invalid refresh token');
+      }
+
+      const lifespanMs = existing.expiresAt.getTime() - existing.createdAt.getTime();
+      const rememberMe = lifespanMs > this.refreshExpiryShort * 1000;
+
+      return this.generateTokens(existing.userId, deviceInfo, ipAddress, rememberMe, tx);
+    });
   }
 }

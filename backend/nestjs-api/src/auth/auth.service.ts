@@ -4,9 +4,7 @@ import { PasswordService } from './password.service.js';
 import { TokenService, TokenPair } from './token.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
-export interface LoginResult {
-  accessToken: string;
-  refreshToken: string;
+export interface LoginResult extends TokenPair {
   user: {
     id: string;
     email: string;
@@ -58,8 +56,7 @@ export class AuthService {
     );
 
     return {
-      accessToken: tokens.accessToken,
-      refreshToken: tokens.refreshToken,
+      ...tokens,
       user: {
         id: user.id,
         email: user.email,
@@ -69,13 +66,8 @@ export class AuthService {
     };
   }
 
-  async refresh(
-    refreshToken: string,
-    deviceInfo?: string,
-    ipAddress?: string,
-    rememberMe = false,
-  ): Promise<TokenPair> {
-    return this.tokenService.rotateRefreshToken(refreshToken, deviceInfo, ipAddress, rememberMe);
+  async refresh(refreshToken: string, deviceInfo?: string, ipAddress?: string): Promise<TokenPair> {
+    return this.tokenService.rotateRefreshToken(refreshToken, deviceInfo, ipAddress);
   }
 
   async logout(refreshToken: string): Promise<void> {
