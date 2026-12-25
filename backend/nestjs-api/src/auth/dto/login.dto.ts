@@ -1,15 +1,9 @@
-import { IsBoolean, IsEmail, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+import { z } from 'zod';
 
-export class LoginDto {
-  @IsEmail()
-  email!: string;
+export const loginSchema = z.object({
+  email: z.string().email('Invalid email address'),
+  password: z.string().min(1, 'Password is required'),
+  rememberMe: z.boolean().optional().default(false),
+});
 
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(200)
-  password!: string;
-
-  @IsBoolean()
-  @IsOptional()
-  rememberMe?: boolean;
-}
+export type LoginDto = z.infer<typeof loginSchema>;

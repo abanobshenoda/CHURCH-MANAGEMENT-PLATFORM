@@ -1,17 +1,23 @@
 import {
   Body,
   Controller,
+  Get,
   Headers,
   HttpCode,
   Ip,
   Post,
   Res,
   UnauthorizedException,
+  UseGuards,
 } from '@nestjs/common';
 import type { Response } from 'express';
+import { ZodValidationPipe } from '../common/pipes/zod-validation.pipe.js';
 import { AuthService } from './auth.service.js';
-import { LoginDto } from './dto/login.dto.js';
-import { LoginResponse, RefreshResponse } from './dto/auth.dto.js';
+import { loginSchema } from './dto/login.dto.js';
+import type { LoginDto } from './dto/login.dto.js';
+import { LoginResponse, MeResponse, RefreshResponse } from './dto/auth.dto.js';
+import { CurrentUser } from './decorators/current-user.decorator.js';
+import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
 
 const REFRESH_COOKIE = 'refresh_token';
 const REFRESH_PATH = '/api/v1/auth';
@@ -23,7 +29,7 @@ export class AuthController {
   @Post('login')
   @HttpCode(200)
   async login(
-    @Body() body: LoginDto,
+    @Body(new ZodValidationPipe(loginSchema)) body: LoginDto,
     @Headers('user-agent') userAgent?: string,
     @Ip() ip?: string,
     @Res({ passthrough: true }) res?: Response,
@@ -37,6 +43,14 @@ export class AuthController {
     );
     this.setRefreshCookie(res, result);
     return result;
+  }
+
+  @Get('me')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(200)
+  async me(@CurrentUser('sub') userId: string): Promise<MeResponse> {
+    const user = await this.authService.getMe(userId);
+    return { user };
   }
 
   @Post('refresh')
