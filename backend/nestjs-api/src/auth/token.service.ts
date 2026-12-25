@@ -93,6 +93,24 @@ export class TokenService {
     };
   }
 
+  async revokeAllUserTokens(userId: string): Promise<void> {
+    await this.prisma.refreshToken.updateMany({
+      where: { userId },
+      data: { isRevoked: true },
+    });
+  }
+
+  async revokeAllUserTokensByToken(token: string): Promise<void> {
+    const tokenHash = this.hashToken(token);
+    const existing = await this.prisma.refreshToken.findFirst({
+      where: { tokenHash },
+    });
+
+    if (existing) {
+      await this.revokeAllUserTokens(existing.userId);
+    }
+  }
+
   async revokeRefreshToken(token: string): Promise<void> {
     await this.prisma.refreshToken.updateMany({
       where: { tokenHash: this.hashToken(token) },

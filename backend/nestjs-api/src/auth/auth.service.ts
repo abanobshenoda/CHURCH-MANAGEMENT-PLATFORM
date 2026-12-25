@@ -77,7 +77,7 @@ export class AuthService {
   }
 
   async logout(refreshToken: string): Promise<void> {
-    await this.tokenService.revokeRefreshToken(refreshToken);
+    await this.tokenService.revokeAllUserTokensByToken(refreshToken);
   }
 
   async getMe(userId: string): Promise<{
