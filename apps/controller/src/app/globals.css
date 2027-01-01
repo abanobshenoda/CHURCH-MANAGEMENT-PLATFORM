@@ -1,3 +1,4 @@
+@import '@church/liturgical-theming/theme.css';
 @import 'tailwindcss';
 
 @theme {

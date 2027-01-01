@@ -17,7 +17,8 @@
       "@church/api-client": ["./packages/api-client/src"],
       "@church/utilities": ["./packages/utilities/src"],
       "@church/api-types": ["./packages/api-types/src"]
-    }
+    },
+    "jsx": "react-jsx"
   },
   "exclude": ["node_modules", "dist", "build", ".next", ".turbo"]
 }

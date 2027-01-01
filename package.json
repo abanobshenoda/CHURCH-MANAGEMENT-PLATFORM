@@ -45,6 +45,10 @@
     "typescript": "5.9.3",
     "typescript-eslint": "^8.74.0"
   },
+  "overrides": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
+  },
   "lint-staged": {
     "*.{ts,tsx}": [
       "eslint --fix",
@@ -53,5 +57,17 @@
     "*.{json,md,css}": [
       "prettier --write"
     ]
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@radix-ui/react-checkbox": "^1.4.8",
+    "@radix-ui/react-dialog": "^1.3.6",
+    "@radix-ui/react-label": "^2.1.23",
+    "@radix-ui/react-slot": "^1.5.4",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "radix-ui": "^1.10.1",
+    "tailwind-merge": "^3.7.3"
   }
 }
